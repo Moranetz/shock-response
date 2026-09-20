@@ -1,0 +1,14 @@
+# Mechanisms
+
+One file per mechanism. Each carries a definition, the prediction it makes when the
+tie is perturbed, the shock types under which it is identifiable, its evidence grade,
+and what would falsify it.
+
+A mechanism with no discriminating prediction is not in this library. "Status signalling"
+is a label. "Under a public status loss by the higher-status party, the lower-status
+party's public citation rate of the tie falls faster than their private contact rate"
+is a mechanism.
+
+Grades: **VERIFIED** (replicated, effect survives adversarial review) · **LIKELY**
+(consistent evidence, thin replication) · **UNSURE** (plausible, untested) ·
+**QUARANTINED** (tested and did not survive).
