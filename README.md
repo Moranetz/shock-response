@@ -10,16 +10,93 @@ So the object here is a registry of perturbations and a library of mechanisms th
 
 | | |
 | --- | --- |
-| [mechanisms/](mechanisms/) | Seven mechanisms, each with the prediction it makes under shock and what would falsify it |
+| [mechanisms/](mechanisms/) | Seven mechanisms, each with the prediction it makes under shock and what would falsify it. `matrix.toml` holds the same predictions as data |
 | [shocks/](shocks/) | Registry schema and classes. Empty of entries |
 | [benchmarks/](benchmarks/) | Task definitions, scoring rules and five baselines. No results yet |
 | [predictions/](predictions/) | Append-only, externally anchored. Empty |
 | [results/](results/) | Scored predictions and misses. Empty, because predictions is empty |
 | [notes/](notes/) | Open problems and arguments with the method |
+| [shock_response/](shock_response/) | Python package: the matrix loader, the claim checker, the record validators and the scorer |
+| [claims.toml](claims.toml) | 21 sentences from the files above, each paired with the check that decides it |
+| [tests/](tests/) | Unit tests. The fixtures under it are invented and say so |
 
 ## State
 
-Four of those six directories hold design rather than data. That is the accurate state of the work on the date of the last commit, and this section gets updated when it changes rather than when it would be convenient.
+There is no data here. The shock registry, the predictions and the results are empty, no
+corpus has been prepared, and none of the five baselines is implemented. That is the
+accurate state of the work on the date of the last commit, and this section gets updated
+when it changes rather than when it would be convenient.
+
+What exists is the design and the code that holds the design to its own words. The
+mechanism files state outcomes. The matrix records them. The checker compares the
+matrix against what the other files say the library separates.
+
+## Run it
+
+Python 3.11 or later and PyYAML.
+
+```
+pip install -r requirements.txt
+python -m shock_response matrix
+```
+
+```
+  1  endpoint-removal
+  2  role-transfer
+  3  resource-termination
+  4  substitution
+  5  public-status-change
+  6  disintermediation
+  7  one-sided-perturbation
+
+              1          2          3          4          5          6          7
+affiliation   persists   persists   persists   persists   persists   persists   .
+brokerage     .          .          .          .          .          dissolves  .
+common-cause  persists   persists   .          .          .          .          persists
+dependence    .          .          persists   dissolves  .          .          .
+exchange      .          .          dissolves  persists   .          .          .
+obligation    transfers  transfers  .          .          .          .          .
+status        .          .          .          .          off-vocab  .          .
+
+. means the prose states no outcome for that pair.
+```
+
+| Command | What it does |
+| --- | --- |
+| `python -m shock_response matrix` | Prints the table above |
+| `python -m shock_response claims` | Checks each sentence in `claims.toml` against the matrix. Exits 1 if one fails |
+| `python -m shock_response gaps` | Lists the mechanism pairs no shock separates and the outcomes no mechanism predicts |
+| `python -m shock_response validate` | Validates every record under `shocks/`, `predictions/` and `results/`. Today it reports an empty registry |
+| `python -m shock_response score <prediction> <outcomes>` | Scores one prediction record against one outcome record |
+| `python -m unittest discover -s tests -t .` | Runs the tests |
+
+## What running it found
+
+The first commit said endpoint removal separates obligation, affiliation and exchange.
+Exchange states no outcome for a departure. It said role transfer separates obligation
+from everything else, and four of the other six mechanisms state nothing for a role
+transfer. It said a one-sided shock separates everything from common cause, and
+affiliation predicts the same outcome as common cause under every one-sided shock the
+library describes. Those three rows in [shocks/](shocks/) and two sentences in the
+mechanism files were reworded to what the matrix supports. A test keeps the original
+claims on file as failing.
+
+`python -m shock_response gaps` reports that 15 of the 21 mechanism pairs are separated
+by no shock class, and that affiliation and the null are one of them. The full list is in
+[notes/](notes/).
+
+## Verification
+
+CI runs the tests, the claim checker and the registry validator on every push.
+
+Each cell in the matrix quotes the sentence it was read from, and each claim quotes the
+sentence it checks. Editing either sentence fails a test until the cell or the claim is
+revisited. The scorer is tested against hand-worked values. The validators are tested on
+an invented registry in `tests/fixtures/`.
+
+The matrix is a reading of the prose. Three of its 17 cells are inferred from a sentence
+that contrasts two mechanisms, and they are marked. Nothing here tests a mechanism
+against an observed outcome, because no outcome has been recorded.
 
 ## The test that decides this
 
