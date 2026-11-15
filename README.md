@@ -1,5 +1,7 @@
 # shock-response
 
+[![ci](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml)
+
 A relationship tells you almost nothing. Six mechanisms produce the same edge in a graph, and nothing computed from the edge separates them.
 
 What separates them is what the tie does when something happens to it. An obligation tie transfers to the successor when the incumbent leaves. An exchange tie stops when the flow stops. A dependence tie dissolves when an alternative appears. A status tie is described differently depending on who is listening.
@@ -77,8 +79,8 @@ Exchange states no outcome for a departure. It said role transfer separates obli
 from everything else, and four of the other six mechanisms state nothing for a role
 transfer. It said a one-sided shock separates everything from common cause, and
 affiliation predicts the same outcome as common cause under every one-sided shock the
-library describes. Those three rows in [shocks/](shocks/) and two sentences in the
-mechanism files were reworded to what the matrix supports. A test keeps the original
+library describes. Those three rows and the public status row in [shocks/](shocks/),
+and two sentences in the mechanism files, were reworded to what the matrix supports. A test keeps the original
 claims on file as failing.
 
 `python -m shock_response gaps` reports that 15 of the 21 mechanism pairs are separated
