@@ -1,0 +1,12 @@
+# Made up. See tests/fixtures/README.md.
+id: fixture-2020-03-02-treasurer-steps-down
+system: fixture
+date: 2020-03-02
+class: endpoint-removal
+nodes: [person-a]
+source: { type: invented, ref: "tests/fixtures/README.md", retrieved: 2020-03-02 }
+availability_date: 2020-03-02
+eligible_ties:
+  treatment: [[person-a, person-b], [person-a, person-c]]
+  control: [[person-d, person-e]]
+notes: "Invented for the test suite."

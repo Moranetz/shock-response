@@ -1,0 +1,15 @@
+# Made up. See tests/fixtures/README.md.
+id: fixture-2020-03-02-treasurer-steps-down-p1
+shock: fixture-2020-03-02-treasurer-steps-down
+cutoff: { timestamp: 2020-03-02T00:00:00Z, commit: 0123abc }
+anchor: { url: "https://example.org/anchor", published: 2020-03-02T06:00:00Z }
+window: { opens: 2020-03-03T00:00:00Z, closes: 2020-06-01T00:00:00Z }
+mechanisms: { obligation: 0.5, affiliation: 0.25, common-cause: 0.25 }
+scoring: "brier-per-tie, log-pooled"
+ties:
+  - tie: [person-a, person-b]
+    probabilities: { persists: 0.5, dissolves: 0.0, transfers: 0.5, channel-shift: 0.0 }
+  - tie: [person-a, person-c]
+    probabilities: { persists: 0.25, dissolves: 0.25, transfers: 0.25, channel-shift: 0.25 }
+  - tie: [person-d, person-e]
+    probabilities: { persists: 1.0, dissolves: 0.0, transfers: 0.0, channel-shift: 0.0 }

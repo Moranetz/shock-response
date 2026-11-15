@@ -1,0 +1,6 @@
+# Made up. See tests/fixtures/README.md.
+prediction: fixture-2020-03-02-treasurer-steps-down-p1
+observed: 2020-06-02T00:00:00Z
+ties:
+  - { tie: [person-a, person-b], outcome: transfers, source: "invented" }
+  - { tie: [person-d, person-e], outcome: persists, source: "invented" }
