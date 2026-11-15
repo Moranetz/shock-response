@@ -7,9 +7,11 @@ not contingent on a role, a resource, or an audience.
 role change in either party. It continues after either party leaves the institution
 that introduced them.
 
-**Discriminator.** Survival of institutional exit. This is the cleanest single test in
-the library, because every other mechanism here predicts decay when the institutional
-frame is removed.
+**Discriminator.** Survival of institutional exit. Obligation predicts that the tie
+moves to the successor, so a departure separates the two. Common cause predicts no
+response to the same departure, so tie survival alone does not separate affiliation
+from the null. Exchange, dependence, instrumental access and status state no outcome
+for a departure.
 
 **Identifiable under.** Departure, retirement, relocation, organisational dissolution.
 

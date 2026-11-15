@@ -9,6 +9,10 @@ is a label. "Under a public status loss by the higher-status party, the lower-st
 party's public citation rate of the tie falls faster than their private contact rate"
 is a mechanism.
 
+[matrix.toml](matrix.toml) holds the same predictions as data: one cell per mechanism
+and shock class, each quoting the sentence it was read from. A test fails if a quoted
+sentence is edited without the cell. `python -m shock_response matrix` prints it.
+
 Grades: **VERIFIED** (replicated, effect survives adversarial review) · **LIKELY**
 (consistent evidence, thin replication) · **UNSURE** (plausible, untested) ·
 **QUARANTINED** (tested and did not survive).

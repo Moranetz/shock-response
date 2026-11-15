@@ -8,8 +8,8 @@ incumbent leaves, the tie transfers to the successor at close to its prior rate,
 one reporting period.
 
 **Discriminator.** Role transfer. No other mechanism in this library predicts that the
-tie survives the removal of one of its endpoints. This is the strongest discriminator
-here and it is cheap to observe.
+tie moves to a successor. Affiliation predicts that it stays with the person who left.
+This is the only outcome in the library that a single mechanism owns.
 
 **Identifiable under.** Promotion, reassignment, departure with named successor,
 reorganisation.

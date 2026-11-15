@@ -1,0 +1,168 @@
+# Sentences in this repository that assert something about the mechanism library,
+# each paired with the check that decides it.
+#
+# quote  copied from `source`. The check fails if the sentence is edited or removed,
+#        so a claim cannot be reworded without revisiting its check.
+# kind   separates    every listed pair states different Task 1 outcomes for `class`
+#        outcome      `mechanism` states `outcome` for `class`
+#        only         no mechanism other than `mechanism` states `outcome` anywhere
+#        off-vocab    `mechanism` predicts something Task 1 cannot express for `class`
+#        unseparated  no shock class separates the pair. A recorded gap
+#        unpredicted  no mechanism states `outcome` anywhere. A recorded gap
+#        unstated     `mechanism` states no outcome for `class`. A recorded gap
+#        census       the library holds `mechanisms` files, `nulls` of them the null
+
+# --- README.md -------------------------------------------------------------------
+
+[[claim]]
+source = "README.md"
+quote = "Six mechanisms produce the same edge in a graph"
+kind = "census"
+mechanisms = 7
+nulls = 1
+
+[[claim]]
+source = "README.md"
+quote = "An obligation tie transfers to the successor when the incumbent leaves."
+kind = "outcome"
+mechanism = "obligation"
+class = "endpoint-removal"
+outcome = "transfers"
+
+[[claim]]
+source = "README.md"
+quote = "An exchange tie stops when the flow stops."
+kind = "outcome"
+mechanism = "exchange"
+class = "resource-termination"
+outcome = "dissolves"
+
+[[claim]]
+source = "README.md"
+quote = "A dependence tie dissolves when an alternative appears."
+kind = "outcome"
+mechanism = "dependence"
+class = "substitution"
+outcome = "dissolves"
+
+[[claim]]
+source = "README.md"
+quote = "A status tie is described differently depending on who is listening."
+kind = "off-vocab"
+mechanism = "status"
+class = "public-status-change"
+
+# --- shocks/README.md, the "Mechanisms it separates" column ----------------------
+
+[[claim]]
+source = "shocks/README.md"
+quote = "| Endpoint removal | Departure, death, retirement | obligation vs affiliation, obligation vs common cause |"
+kind = "separates"
+class = "endpoint-removal"
+pairs = [["obligation", "affiliation"], ["obligation", "common-cause"]]
+
+[[claim]]
+source = "shocks/README.md"
+quote = "| Role transfer | Promotion with named successor | obligation vs affiliation, obligation vs common cause |"
+kind = "separates"
+class = "role-transfer"
+pairs = [["obligation", "affiliation"], ["obligation", "common-cause"]]
+
+[[claim]]
+source = "shocks/README.md"
+quote = "| Resource termination | Contract end, budget cut | exchange vs dependence |"
+kind = "separates"
+class = "resource-termination"
+pairs = [["exchange", "dependence"]]
+
+[[claim]]
+source = "shocks/README.md"
+quote = "| Substitution | New supplier, new entrant | dependence vs exchange |"
+kind = "separates"
+class = "substitution"
+pairs = [["dependence", "exchange"]]
+
+[[claim]]
+source = "shocks/README.md"
+quote = "status affiliation vs affiliation, on the public-private gap. Task 1 does not score that gap"
+kind = "off-vocab"
+mechanism = "status"
+class = "public-status-change"
+
+[[claim]]
+source = "shocks/README.md"
+quote = "| Disintermediation | A gains direct access to C | instrumental access vs affiliation |"
+kind = "separates"
+class = "disintermediation"
+pairs = [["brokerage", "affiliation"]]
+
+[[claim]]
+source = "shocks/README.md"
+quote = "common cause vs any mechanism that predicts movement. Today that is obligation"
+kind = "separates"
+class = "endpoint-removal"
+pairs = [["common-cause", "obligation"]]
+
+[[claim]]
+source = "shocks/README.md"
+quote = "the last row does not yet separate affiliation from the null"
+kind = "unseparated"
+pair = ["affiliation", "common-cause"]
+
+# --- mechanisms/ -----------------------------------------------------------------
+
+[[claim]]
+source = "mechanisms/obligation.md"
+quote = "No other mechanism in this library predicts that the tie moves to a successor."
+kind = "only"
+mechanism = "obligation"
+outcome = "transfers"
+
+[[claim]]
+source = "mechanisms/obligation.md"
+quote = "Affiliation predicts that it stays with the person who left."
+kind = "outcome"
+mechanism = "affiliation"
+class = "endpoint-removal"
+outcome = "persists"
+
+[[claim]]
+source = "mechanisms/affiliation.md"
+quote = "Obligation predicts that the tie moves to the successor, so a departure separates the two."
+kind = "separates"
+class = "endpoint-removal"
+pairs = [["affiliation", "obligation"]]
+
+[[claim]]
+source = "mechanisms/affiliation.md"
+quote = "tie survival alone does not separate affiliation from the null"
+kind = "unseparated"
+pair = ["affiliation", "common-cause"]
+
+[[claim]]
+source = "mechanisms/affiliation.md"
+quote = "Exchange, dependence, instrumental access and status state no outcome for a departure."
+kind = "unstated"
+mechanisms = ["exchange", "dependence", "brokerage", "status"]
+class = "endpoint-removal"
+
+[[claim]]
+source = "mechanisms/brokerage.md"
+quote = "which is the opposite of what affiliation predicts"
+kind = "separates"
+class = "disintermediation"
+pairs = [["brokerage", "affiliation"]]
+
+[[claim]]
+source = "mechanisms/dependence.md"
+quote = "Exchange ties end when the flow ends; dependence ties end when an equivalent flow becomes available elsewhere"
+kind = "separates"
+class = "substitution"
+pairs = [["dependence", "exchange"]]
+
+[[claim]]
+source = "mechanisms/status.md"
+quote = "No other mechanism here predicts that the same tie is described differently depending on who is listening."
+kind = "only"
+mechanism = "status"
+outcome = "off-vocabulary"
