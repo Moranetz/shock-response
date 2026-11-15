@@ -11,6 +11,14 @@ eligible tie whether it survives the observation window.
 **Scoring.** Brier per tie, log score pooled. The rule is written into the prediction
 record before the holdout opens and cannot be changed afterwards.
 
+A forecast is a probability for each of the four outcomes, summing to one. The Brier
+score for a tie is the sum over outcomes of the squared difference between the forecast
+probability and 1 for the observed outcome, 0 for the others. It runs from 0 to 2, and a
+uniform forecast scores 0.75. The log score for a tie is the negative natural log of the
+probability given to the observed outcome, and the pooled figure is its mean over every
+scored tie. A forecast that gave the observed outcome zero scores infinity and is
+reported that way. Both are in [shock_response/scoring.py](../shock_response/scoring.py).
+
 **Baselines, chosen to be hard to beat.**
 
 | Baseline | Why it is here |
@@ -31,5 +39,10 @@ placebo result is reported beside the real one.
 
 ## Status
 
-Task definition fixed. Corpus preparation and baseline implementations are the next
-commits. No results exist yet, and there is no scoreboard until there are.
+Task definition fixed and the scoring rule implemented and tested. No corpus has been
+prepared, none of the five baselines is implemented, and placebo cuts are not
+implemented. No results exist yet, and there is no scoreboard until there are.
+
+Two parts of the task definition do not yet meet the mechanism library. No mechanism
+predicts `channel-shift`, and the status mechanism predicts something none of the four
+outcomes can express. Both are in [notes/](../notes/).
