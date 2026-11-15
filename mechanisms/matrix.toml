@@ -1,0 +1,187 @@
+# The mechanism library in machine-readable form.
+#
+# One [[cell]] per (mechanism, shock class) pair for which the prose states an outcome.
+# A pair with no cell is "unstated": the library makes no prediction there.
+#
+# outcome  one of the Task 1 outcomes in benchmarks/README.md, or "off-vocabulary"
+#          when the prose predicts something Task 1 cannot express.
+# basis    "direct"   the mechanism's own file states the outcome.
+#          "contrast" the outcome is read from a sentence that contrasts this
+#                     mechanism with another one.
+# quote    the sentence the cell was read from. tests/test_matrix.py fails if the
+#          quote no longer appears in `source`, so the table cannot drift from the prose.
+
+outcomes = ["persists", "dissolves", "transfers", "channel-shift"]
+
+[mechanisms]
+affiliation = { file = "mechanisms/affiliation.md", title = "Affiliation" }
+brokerage = { file = "mechanisms/brokerage.md", title = "Instrumental access" }
+common-cause = { file = "mechanisms/common-cause.md", title = "Common cause", null = true }
+dependence = { file = "mechanisms/dependence.md", title = "Resource dependence" }
+exchange = { file = "mechanisms/exchange.md", title = "Exchange" }
+obligation = { file = "mechanisms/obligation.md", title = "Institutional obligation" }
+status = { file = "mechanisms/status.md", title = "Status affiliation" }
+
+[classes]
+endpoint-removal = "Endpoint removal"
+role-transfer = "Role transfer"
+resource-termination = "Resource termination"
+substitution = "Substitution"
+public-status-change = "Public status change"
+disintermediation = "Disintermediation"
+one-sided-perturbation = "One-sided perturbation"
+
+# --- affiliation ---------------------------------------------------------------
+
+[[cell]]
+mechanism = "affiliation"
+class = "endpoint-removal"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/affiliation.md"
+quote = "It continues after either party leaves the institution that introduced them."
+
+[[cell]]
+mechanism = "affiliation"
+class = "role-transfer"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/affiliation.md"
+quote = "Contact persists between transaction events and survives role change in either party."
+
+[[cell]]
+mechanism = "affiliation"
+class = "resource-termination"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/affiliation.md"
+quote = "It is not contingent on a role, a resource, or an audience."
+
+[[cell]]
+mechanism = "affiliation"
+class = "substitution"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/affiliation.md"
+quote = "It is not contingent on a role, a resource, or an audience."
+
+[[cell]]
+mechanism = "affiliation"
+class = "public-status-change"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/affiliation.md"
+quote = "It is not contingent on a role, a resource, or an audience."
+
+[[cell]]
+mechanism = "affiliation"
+class = "disintermediation"
+outcome = "persists"
+basis = "contrast"
+source = "mechanisms/brokerage.md"
+quote = "The tie weakens precisely when the broker becomes unnecessary, which is the opposite of what affiliation predicts"
+
+# --- brokerage (instrumental access) -------------------------------------------
+
+[[cell]]
+mechanism = "brokerage"
+class = "disintermediation"
+outcome = "dissolves"
+basis = "direct"
+source = "mechanisms/brokerage.md"
+quote = "When A gains direct access to C, the A-B tie decays without conflict."
+
+# --- common cause (the null) ---------------------------------------------------
+# The prose states one prediction, for any shock that lands on one endpoint. It is
+# entered for the one-sided class and for the two classes whose registry examples
+# (departure, promotion) touch a single endpoint.
+
+[[cell]]
+mechanism = "common-cause"
+class = "one-sided-perturbation"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/common-cause.md"
+quote = "No response to a shock applied to either party individually."
+
+[[cell]]
+mechanism = "common-cause"
+class = "endpoint-removal"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/common-cause.md"
+quote = "No response to a shock applied to either party individually."
+
+[[cell]]
+mechanism = "common-cause"
+class = "role-transfer"
+outcome = "persists"
+basis = "direct"
+source = "mechanisms/common-cause.md"
+quote = "No response to a shock applied to either party individually."
+
+# --- dependence ----------------------------------------------------------------
+
+[[cell]]
+mechanism = "dependence"
+class = "substitution"
+outcome = "dissolves"
+basis = "direct"
+source = "mechanisms/dependence.md"
+quote = "When an alternative source appears, the tie dissolves from the dependent side."
+
+[[cell]]
+mechanism = "dependence"
+class = "resource-termination"
+outcome = "persists"
+basis = "contrast"
+source = "mechanisms/dependence.md"
+quote = "Exchange ties end when the flow ends; dependence ties end when an equivalent flow becomes available elsewhere, which is a different trigger and separately observable."
+
+# --- exchange ------------------------------------------------------------------
+
+[[cell]]
+mechanism = "exchange"
+class = "resource-termination"
+outcome = "dissolves"
+basis = "direct"
+source = "mechanisms/exchange.md"
+quote = "When the resource flow ends, contact stops within one cycle length rather than decaying."
+
+[[cell]]
+mechanism = "exchange"
+class = "substitution"
+outcome = "persists"
+basis = "contrast"
+source = "mechanisms/dependence.md"
+quote = "Exchange ties end when the flow ends; dependence ties end when an equivalent flow becomes available elsewhere, which is a different trigger and separately observable."
+
+# --- obligation ----------------------------------------------------------------
+
+[[cell]]
+mechanism = "obligation"
+class = "endpoint-removal"
+outcome = "transfers"
+basis = "direct"
+source = "mechanisms/obligation.md"
+quote = "When the incumbent leaves, the tie transfers to the successor at close to its prior rate, within one reporting period."
+
+[[cell]]
+mechanism = "obligation"
+class = "role-transfer"
+outcome = "transfers"
+basis = "direct"
+source = "mechanisms/obligation.md"
+quote = "When the incumbent leaves, the tie transfers to the successor at close to its prior rate, within one reporting period."
+
+# --- status --------------------------------------------------------------------
+# The prediction is a gap between public citation and private contact. None of the
+# four Task 1 outcomes describes that, so the cell is off-vocabulary.
+
+[[cell]]
+mechanism = "status"
+class = "public-status-change"
+outcome = "off-vocabulary"
+basis = "direct"
+source = "mechanisms/status.md"
+quote = "Under a public status loss by the higher-status party, the lower-status party's public citation falls faster than their private contact."
