@@ -2,6 +2,16 @@
 
 [![ci](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml)
 
+You find out what a working relationship was made of when one person leaves the job.
+
+While both people stay put, duty, liking and a shared calendar can all look like regular contact. A departure separates some of them. If the calls pass to whoever takes over, they belonged to the role. If they follow the person out, they didn't.
+
+This is a set of written predictions for people who study networks. Seven explanations each say what a tie should do when someone leaves, the money stops or a better option turns up. One of the seven is that there was never a relationship, only two people reacting to the same thing.
+
+Running it was humbling. The first version claimed its tests could separate explanations that they couldn't, and the checker now keeps those claims on file as failures. Of 21 pairs, 15 still can't be told apart, including friendship and no relationship at all. There are no real cases in it yet, so none of this has been proven right.
+
+## What each explanation predicts
+
 A relationship tells you almost nothing. Six mechanisms produce the same edge in a graph, and nothing computed from the edge separates them.
 
 What separates them is what the tie does when something happens to it. An obligation tie transfers to the successor when the incumbent leaves. An exchange tie stops when the flow stops. A dependence tie dissolves when an alternative appears. A status tie is described differently depending on who is listening.
@@ -24,10 +34,8 @@ So the object here is a registry of perturbations and a library of mechanisms th
 
 ## State
 
-There is no data here. The shock registry, the predictions and the results are empty, no
-corpus has been prepared, and none of the five baselines is implemented. That is the
-accurate state of the work on the date of the last commit, and this section gets updated
-when it changes rather than when it would be convenient.
+The shock registry, the predictions and the results are empty. No corpus has been
+prepared, and none of the five baselines is implemented.
 
 What exists is the design and the code that holds the design to its own words. The
 mechanism files state outcomes. The matrix records them. The checker compares the
