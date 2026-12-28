@@ -15,4 +15,5 @@ sentence is edited without the cell. `python -m shock_response matrix` prints it
 
 Grades: **VERIFIED** (replicated, effect survives adversarial review) · **LIKELY**
 (consistent evidence, thin replication) · **UNSURE** (plausible, untested) ·
-**QUARANTINED** (tested and did not survive).
+**QUARANTINED** (tested and did not survive). They are my reading of the literature.
+The studies behind each one aren't listed yet, so check before relying on a grade.
