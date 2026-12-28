@@ -2,11 +2,9 @@
 
 [![ci](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml)
 
-You find out what a working relationship was made of when one person leaves the job.
+This is a set of written predictions for people who study networks. Seven explanations each say what a tie should do when someone leaves, the money stops or a better option turns up. One of the seven is that there was never a relationship, only two people reacting to the same thing.
 
 While both people stay put, duty, liking and a shared calendar can all look like regular contact. A departure separates some of them. If the calls pass to whoever takes over, they belonged to the role. If they follow the person out, they didn't.
-
-This is a set of written predictions for people who study networks. Seven explanations each say what a tie should do when someone leaves, the money stops or a better option turns up. One of the seven is that there was never a relationship, only two people reacting to the same thing.
 
 Running it was humbling. The first version claimed its tests could separate explanations that they couldn't, and the checker now keeps those claims on file as failures. Of 21 pairs, 15 still can't be told apart, including friendship and no relationship at all. There are no real cases in it yet, so none of this has been proven right.
 
