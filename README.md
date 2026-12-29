@@ -1,5 +1,7 @@
 # shock-response
 
+<img src="docs/best-friend.jpg" width="440" alt="A red coffee mug that says WORLD'S BEST FRIEND, with an asterisk. The small print says WHILE EMPLOYED.">
+
 [![ci](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/shock-response/actions/workflows/ci.yml)
 
 This is a set of written predictions for people who study networks. Seven explanations each say what a tie should do when someone leaves, the money stops or a better option turns up. One of the seven is that there was never a relationship, only two people reacting to the same thing.
