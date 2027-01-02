@@ -67,6 +67,9 @@ def _records(directory: Path) -> list[Path]:
 
 def cmd_validate(m, args) -> int:
     root = Path(args.root)
+    if not root.is_dir():
+        print(f"FAIL  there is no folder at {root}")
+        return 1
     shocks, predictions, results = (
         _records(root / name) for name in ("shocks", "predictions", "results")
     )
@@ -80,20 +83,37 @@ def cmd_validate(m, args) -> int:
             print(f"      {problem}")
         failed += bool(problems)
 
+    def read(path: Path) -> dict | None:
+        try:
+            record = registry.read_yaml(path)
+        except (ValueError, registry.yaml.YAMLError) as error:
+            report(path, [f"can't be read: {error}"])
+            return None
+        if not isinstance(record.get("id", ""), str):
+            report(path, ["id must be text"])
+            return None
+        return record
+
     for path in shocks:
-        entry = registry.read_yaml(path)
+        entry = read(path)
+        if entry is None:
+            continue
         by_id[entry.get("id")] = entry
         report(path, registry.validate_shock(entry, m, path))
     prediction_by_id = {}
     for path in predictions:
-        record = registry.read_yaml(path)
+        record = read(path)
+        if record is None:
+            continue
         prediction_by_id[record.get("id")] = record
         problems = registry.validate_prediction(record, m, by_id.get(record.get("shock")))
         if record.get("shock") not in by_id:
             problems.append(f"no shock entry with id {record.get('shock')!r}")
         report(path, problems)
     for path in results:
-        record = registry.read_yaml(path)
+        record = read(path)
+        if record is None:
+            continue
         prediction = prediction_by_id.get(record.get("prediction"))
         problems = registry.validate_outcomes(record, m, prediction)
         if prediction is None:
@@ -107,8 +127,12 @@ def cmd_validate(m, args) -> int:
 
 
 def cmd_score(m, args) -> int:
-    prediction = registry.read_yaml(Path(args.prediction))
-    outcomes = registry.read_yaml(Path(args.outcomes))
+    try:
+        prediction = registry.read_yaml(Path(args.prediction))
+        outcomes = registry.read_yaml(Path(args.outcomes))
+    except (OSError, ValueError, registry.yaml.YAMLError) as error:
+        print(f"FAIL  {error}")
+        return 1
     problems = registry.validate_prediction(prediction, m)
     problems += registry.validate_outcomes(outcomes, m, prediction)
     if problems:

@@ -3,6 +3,7 @@ import copy
 import datetime as dt
 import io
 import math
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -169,6 +170,20 @@ class CommandLineTest(unittest.TestCase):
         self.assertIn("person-a - person-b: observed transfers, Brier 0.5000, log 0.6931", out)
         self.assertIn("person-a - person-c: no outcome recorded, not scored", out)
         self.assertIn(f"2 ties scored. Mean Brier 0.2500. Pooled log score {math.log(2) / 2:.4f}.", out)
+
+
+    def test_a_broken_record_is_reported(self):
+        for text in ("", "a: [b", "id: [1, 2]"):
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as root:
+                (Path(root) / "shocks").mkdir()
+                (Path(root) / "shocks" / "a.yml").write_text(text, encoding="utf-8")
+                code, out = run("validate", "--root", root)
+                self.assertEqual(code, 1, out)
+                self.assertIn("FAIL  shocks/a.yml", out)
+
+    def test_a_missing_folder_fails(self):
+        code, out = run("validate", "--root", "no-such-folder")
+        self.assertEqual(code, 1, out)
 
 
 if __name__ == "__main__":
